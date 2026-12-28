@@ -9,6 +9,7 @@ The project follows [Semantic Versioning](https://semver.org/). Release tags use
 ### Added
 
 - macOS app icon based on the official Orcta logo.
+- Sparkle update checks and signed update-feed support.
 
 ## [0.1.0] - 2026-12-28
 

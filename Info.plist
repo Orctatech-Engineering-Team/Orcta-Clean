@@ -14,6 +14,16 @@
     <string>Orcta Clean</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
+    <key>SUFeedURL</key>
+    <string>https://github.com/Orctatech-Engineering-Team/Orcta-Clean/releases/latest/download/appcast.xml</string>
+    <key>SUPublicEDKey</key>
+    <string>BcFZ0L9dH3CBY53+qXSO6I+62gfXTh/iBkIjk7VJ9w4=</string>
+    <key>SUEnableAutomaticChecks</key>
+    <false/>
+    <key>SUVerifyUpdateBeforeExtraction</key>
+    <true/>
+    <key>SURequireSignedFeed</key>
+    <true/>
     <key>CFBundleShortVersionString</key>
     <string>0.1.0</string>
     <key>CFBundleVersion</key>

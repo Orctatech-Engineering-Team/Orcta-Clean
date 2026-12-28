@@ -1,21 +1,48 @@
 import AppKit
+import Sparkle
 import SwiftUI
 
 @main
 struct OrctaCleanApp: App {
     @State private var model = StorageModel()
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
         WindowGroup {
-            MainView(model: model)
+            MainView(model: model, checkForUpdates: appDelegate.checkForUpdates)
                 .frame(minWidth: 900, minHeight: 620)
         }
         .windowStyle(.titleBar)
+        .commands {
+            CommandGroup(after: .appInfo) {
+                Button("Check for Updates…") {
+                    appDelegate.checkForUpdates()
+                }
+            }
+        }
+    }
+}
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var updaterController: SPUStandardUpdaterController?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        updaterController = SPUStandardUpdaterController(
+            startingUpdater: true,
+            updaterDelegate: nil,
+            userDriverDelegate: nil
+        )
+    }
+
+    func checkForUpdates() {
+        updaterController?.checkForUpdates(nil)
     }
 }
 
 struct MainView: View {
     @Bindable var model: StorageModel
+    let checkForUpdates: () -> Void
     @State private var selection: Section = .overview
 
     var body: some View {
@@ -45,6 +72,14 @@ struct MainView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color(nsColor: .windowBackgroundColor))
+        }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button(action: checkForUpdates) {
+                    Label("Check for Updates", systemImage: "arrow.triangle.2.circlepath")
+                }
+                .help("Check GitHub Releases for a newer version of Orcta Clean.")
+            }
         }
         .alert("Move selected items to Trash?", isPresented: $model.showCleanupConfirmation) {
             Button("Cancel", role: .cancel) {}

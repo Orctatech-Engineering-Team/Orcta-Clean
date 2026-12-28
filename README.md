@@ -47,9 +47,22 @@ This local package is not notarized or ready for public distribution. See [CONTR
 
 ## Versioning and releases
 
-The current version is in [`VERSION`](VERSION). Orcta Clean follows Semantic Versioning and uses `v`-prefixed Git tags. Update `VERSION` and `CHANGELOG.md`, then push a matching tag (for example, `v0.1.1`) to trigger the GitHub Actions release workflow. The workflow builds a DMG and attaches it to a GitHub Release.
+The current version is in [`VERSION`](VERSION). Orcta Clean follows Semantic Versioning and uses `v`-prefixed Git tags. Update `VERSION` and `CHANGELOG.md`, then push a matching tag (for example, `v0.1.1`) to trigger the GitHub Actions release workflow. The workflow builds a DMG and a Sparkle update archive/appcast for a GitHub Release.
 
-Automated, signed in-app updates are not configured yet. They require Sparkle release signing and a protected private key; until then, users install updates from GitHub Releases.
+The app includes Sparkle's **Check for Updates** action. Update delivery only works after the matching GitHub Actions secret is configured and a Sparkle-enabled release is published.
+
+### Sparkle release signing
+
+The app uses Sparkle's EdDSA update verification. The public key is embedded in the app; the private key is stored in the local macOS login Keychain and must also be added to GitHub Actions secret storage. It must never be committed to source control.
+
+To configure the repository secret, authenticate GitHub CLI with permission to manage Actions secrets:
+
+```sh
+gh auth login
+./scripts/configure-sparkle-secret.sh
+```
+
+The script exports the existing `orcta-clean` Sparkle key to a temporary, permission-restricted file, stores it as the `SPARKLE_PRIVATE_KEY` repository secret, and removes the temporary file. GitHub release builds use that secret to sign the appcast and update archive. The first Sparkle-capable app version must be installed manually; subsequent releases can be offered in-app.
 
 ## Safety
 

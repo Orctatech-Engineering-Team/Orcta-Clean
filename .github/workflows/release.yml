@@ -25,12 +25,39 @@ jobs:
           fi
       - name: Build and package DMG
         run: ./scripts/package-dmg.sh
+      - name: Prepare Sparkle update archive and signed appcast
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if [ -z "$SPARKLE_PRIVATE_KEY" ]; then
+            echo "Configure the SPARKLE_PRIVATE_KEY Actions secret before publishing releases." >&2
+            exit 1
+          fi
+          version="$(tr -d '[:space:]' < VERSION)"
+          app="build/Orcta Clean.app"
+          updates="build/sparkle-updates"
+          mkdir -p "$updates"
+          zip="$updates/Orcta Clean-v${version}.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
+          printf '%s' "$SPARKLE_PRIVATE_KEY" | \
+            .build/artifacts/sparkle/Sparkle/bin/generate_appcast \
+              --ed-key-file - \
+              --download-url-prefix "https://github.com/Orctatech-Engineering-Team/Orcta-Clean/releases/download/${RELEASE_TAG}/" \
+              --link "https://github.com/Orctatech-Engineering-Team/Orcta-Clean" \
+              "$updates"
+          printf '%s' "$SPARKLE_PRIVATE_KEY" | \
+            .build/artifacts/sparkle/Sparkle/bin/sign_update \
+              --ed-key-file - \
+              "$updates/appcast.xml"
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           gh release create "$RELEASE_TAG" \
-            "build/Orcta Clean-${RELEASE_TAG}.dmg" \
+            "build/Orcta Clean-v$(tr -d '[:space:]' < VERSION).dmg" \
+            "build/sparkle-updates/Orcta Clean-v$(tr -d '[:space:]' < VERSION).zip" \
+            "build/sparkle-updates/appcast.xml" \
             --title "Orcta Clean ${RELEASE_TAG}" \
             --generate-notes
