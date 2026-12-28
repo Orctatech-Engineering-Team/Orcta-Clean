@@ -37,7 +37,19 @@ To package an ad-hoc-signed local `.app` bundle:
 open "build/Orcta Clean.app"
 ```
 
+To create a drag-to-Applications DMG:
+
+```sh
+./scripts/package-dmg.sh
+```
+
 This local package is not notarized or ready for public distribution. See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
+
+## Versioning and releases
+
+The current version is in [`VERSION`](VERSION). Orcta Clean follows Semantic Versioning and uses `v`-prefixed Git tags. Update `VERSION` and `CHANGELOG.md`, then push a matching tag (for example, `v0.1.1`) to trigger the GitHub Actions release workflow. The workflow builds a DMG and attaches it to a GitHub Release.
+
+Automated, signed in-app updates are not configured yet. They require Sparkle release signing and a protected private key; until then, users install updates from GitHub Releases.
 
 ## Safety
 

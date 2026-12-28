@@ -7,6 +7,7 @@ Thanks for helping improve Orcta Clean. Contributions should preserve the projec
 - Search existing issues and pull requests to avoid duplicate work.
 - For larger changes, open an issue first to discuss scope and safety implications.
 - Keep changes focused and explain user-visible behavior and tradeoffs.
+- For user-visible releases, update `VERSION` and add a dated entry to `CHANGELOG.md`. Use SemVer and a matching `v`-prefixed Git tag.
 
 ## Development setup
 
@@ -23,6 +24,12 @@ Package a local app bundle with:
 
 ```sh
 ./scripts/package-app.sh
+```
+
+To package a drag-to-Applications DMG:
+
+```sh
+./scripts/package-dmg.sh
 ```
 
 ## Safety requirements

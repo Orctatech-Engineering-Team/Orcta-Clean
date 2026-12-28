@@ -5,7 +5,7 @@
     <key>CFBundleDisplayName</key>
     <string>Orcta Clean</string>
     <key>CFBundleExecutable</key>
-    <string>Orcta Clean</string>
+    <string>OrctaClean</string>
     <key>CFBundleIdentifier</key>
     <string>com.orcta.OrctaClean</string>
     <key>CFBundleName</key>
