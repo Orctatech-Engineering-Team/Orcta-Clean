@@ -26,5 +26,10 @@ ditto "$SPARKLE_FRAMEWORK" "$APP/Contents/Frameworks/Sparkle.framework"
 cp Info.plist "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $VERSION" "$APP/Contents/Info.plist"
+/usr/bin/install_name_tool -add_rpath "@loader_path/../Frameworks" "$APP/Contents/MacOS/OrctaClean"
+if ! /usr/bin/otool -l "$APP/Contents/MacOS/OrctaClean" | grep -Fq '@loader_path/../Frameworks'; then
+    echo "Sparkle framework runtime path was not embedded correctly." >&2
+    exit 1
+fi
 codesign --force --deep --sign - "$APP"
 printf 'Created %s\n' "$APP"

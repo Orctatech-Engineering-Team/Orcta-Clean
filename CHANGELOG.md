@@ -6,11 +6,9 @@ The project follows [Semantic Versioning](https://semver.org/). Release tags use
 
 ## [Unreleased]
 
-### Added
+### Fixed
 
-- macOS app icon based on the official Orcta logo.
-- Sparkle update checks and signed update-feed support.
-- Shows the installed app version on the Update button.
+- Embedded Sparkle framework now has a valid app-bundle runtime search path.
 
 ## [0.1.0] - 2026-12-28
 
