@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a reproducible problem with OrctaClean
+about: Report a reproducible problem with Orcta Clean
 title: "[Bug] "
 labels: bug
 assignees: ""
@@ -18,7 +18,7 @@ Describe the problem and what you expected instead.
 
 ## Environment
 
-- OrctaClean version or commit:
+- Orcta Clean version or commit:
 - macOS version:
 - Mac model / architecture:
 

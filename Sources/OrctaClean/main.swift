@@ -25,7 +25,7 @@ struct MainView: View {
                     .tag(section)
             }
             .listStyle(.sidebar)
-            .navigationTitle("OrctaClean")
+            .navigationTitle("Orcta Clean")
         } detail: {
             Group {
                 switch selection {
@@ -123,7 +123,7 @@ struct OverviewView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Ready to find the biggest space users?")
                             .font(.headline)
-                        Text("Choose a folder to scan. OrctaClean will report sizes without changing files.")
+                        Text("Choose a folder to scan. Orcta Clean will report sizes without changing files.")
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -279,7 +279,7 @@ struct CleanupView: View {
                 }
                 .listStyle(.inset)
             }
-            Text("Cache data may be recreated, and an app may need to download files again. OrctaClean does not scan or select Application Support data.")
+            Text("Cache data may be recreated, and an app may need to download files again. Orcta Clean does not scan or select Application Support data.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Spacer(minLength: 0)
@@ -431,7 +431,7 @@ struct HistoryView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            pageHeader("Cleanup history", subtitle: "A local record of actions taken by OrctaClean.")
+            pageHeader("Cleanup history", subtitle: "A local record of actions taken by Orcta Clean.")
             if model.history.isEmpty {
                 ContentUnavailableView("No cleanup activity", systemImage: "clock.arrow.circlepath", description: Text("Completed cleanup operations will appear here."))
             } else {
@@ -544,7 +544,7 @@ final class StorageModel {
     func chooseAndScan() async {
         let panel = NSOpenPanel()
         panel.title = "Choose a folder to scan"
-        panel.message = "OrctaClean will only inspect the folder you select."
+        panel.message = "Orcta Clean will only inspect the folder you select."
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false

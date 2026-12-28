@@ -12,4 +12,4 @@ Include the affected version or commit, macOS version, reproduction steps, and p
 
 ## Security expectations
 
-OrctaClean should scan locally, avoid transmitting file information, request only necessary access, and require explicit confirmation before cleanup. Please report any behavior that violates these expectations.
+Orcta Clean should scan locally, avoid transmitting file information, request only necessary access, and require explicit confirmation before cleanup. Please report any behavior that violates these expectations.

@@ -1,6 +1,6 @@
-# Contributing to OrctaClean
+# Contributing to Orcta Clean
 
-Thanks for helping improve OrctaClean. Contributions should preserve the project's core principles: transparency, local-only operation, and user-controlled cleanup.
+Thanks for helping improve Orcta Clean. Contributions should preserve the project's core principles: transparency, local-only operation, and user-controlled cleanup.
 
 ## Before you start
 
@@ -52,4 +52,3 @@ Use a short imperative summary, for example:
 ```text
 Add Xcode DerivedData scan details
 ```
-

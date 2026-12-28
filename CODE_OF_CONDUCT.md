@@ -1,6 +1,6 @@
 # Code of Conduct
 
-OrctaClean is a community project. Everyone participating in issues, pull requests, discussions, and other project spaces is expected to help make them welcoming and constructive.
+Orcta Clean is a community project. Everyone participating in issues, pull requests, discussions, and other project spaces is expected to help make them welcoming and constructive.
 
 ## Expected behavior
 

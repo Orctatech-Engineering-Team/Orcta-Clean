@@ -1,8 +1,8 @@
-# OrctaClean
+# Orcta Clean
 
 **A transparent, review-first storage inspector for macOS.**
 
-OrctaClean helps users understand what is taking up disk space and review cleanup candidates before acting. It is a native SwiftUI application, and cleanup actions move selected items to the macOS Trash rather than permanently deleting them.
+Orcta Clean helps users understand what is taking up disk space and review cleanup candidates before acting. It is a native SwiftUI application, and cleanup actions move selected items to the macOS Trash rather than permanently deleting them.
 
 > **Project status:** early prototype. The app is not notarized, and the current developer cleanup flow does not yet detect running build tools. Review candidates carefully and keep backups of important data.
 
@@ -17,7 +17,7 @@ OrctaClean helps users understand what is taking up disk space and review cleanu
 - Explicit selection and confirmation before moving items to Trash.
 - Local scan and cleanup history.
 
-OrctaClean does not request Full Disk Access, inspect application-support databases, remove SDK versions, manage Docker, or automatically select items for cleanup.
+Orcta Clean does not request Full Disk Access, inspect application-support databases, remove SDK versions, manage Docker, or automatically select items for cleanup.
 
 ## Requirements
 
@@ -34,7 +34,7 @@ To package an ad-hoc-signed local `.app` bundle:
 
 ```sh
 ./scripts/package-app.sh
-open build/OrctaClean.app
+open "build/Orcta Clean.app"
 ```
 
 This local package is not notarized or ready for public distribution. See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
@@ -45,10 +45,10 @@ This local package is not notarized or ready for public distribution. See [CONTR
 - Cleanup candidates are not selected automatically.
 - Cleanup requires explicit confirmation and moves items to Trash.
 - Unknown data should be treated as important until its purpose is understood.
-- Do not use OrctaClean as a substitute for backups.
+- Do not use Orcta Clean as a substitute for backups.
 
 Report security issues privately; see [SECURITY.md](SECURITY.md).
 
 ## License
 
-OrctaClean is released under the [MIT License](LICENSE).
+Orcta Clean is released under the [MIT License](LICENSE).
