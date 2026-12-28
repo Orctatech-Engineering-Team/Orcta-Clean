@@ -19,8 +19,9 @@ if [ ! -x "$TOOL" ]; then
 fi
 
 umask 077
-KEY_FILE="$(mktemp "${TMPDIR:-/tmp}/orcta-clean-sparkle-key.XXXXXX")"
-trap 'rm -f "$KEY_FILE"' EXIT HUP INT TERM
+KEY_DIR="$(mktemp -d "${TMPDIR:-/tmp}/orcta-clean-sparkle-key.XXXXXX")"
+KEY_FILE="$KEY_DIR/private-key"
+trap 'rm -rf "$KEY_DIR"' EXIT HUP INT TERM
 
 "$TOOL" --account orcta-clean -x "$KEY_FILE"
 gh secret set SPARKLE_PRIVATE_KEY --repo "$REPOSITORY" < "$KEY_FILE"
