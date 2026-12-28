@@ -19,6 +19,6 @@ hdiutil create \
     -srcfolder "$STAGE" \
     -ov \
     -format UDZO \
-    "$ROOT/build/Orcta Clean-v$VERSION.dmg"
+    "$ROOT/build/Orcta-Clean-v$VERSION.dmg"
 
-printf 'Created %s\n' "$ROOT/build/Orcta Clean-v$VERSION.dmg"
+printf 'Created %s\n' "$ROOT/build/Orcta-Clean-v$VERSION.dmg"

@@ -38,7 +38,7 @@ jobs:
           app="build/Orcta Clean.app"
           updates="build/sparkle-updates"
           mkdir -p "$updates"
-          zip="$updates/Orcta Clean-v${version}.zip"
+          zip="$updates/Orcta-Clean-v${version}.zip"
           ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
           printf '%s' "$SPARKLE_PRIVATE_KEY" | \
             .build/artifacts/sparkle/Sparkle/bin/generate_appcast \
@@ -56,8 +56,8 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           gh release create "$RELEASE_TAG" \
-            "build/Orcta Clean-v$(tr -d '[:space:]' < VERSION).dmg" \
-            "build/sparkle-updates/Orcta Clean-v$(tr -d '[:space:]' < VERSION).zip" \
+            "build/Orcta-Clean-v$(tr -d '[:space:]' < VERSION).dmg" \
+            "build/sparkle-updates/Orcta-Clean-v$(tr -d '[:space:]' < VERSION).zip" \
             "build/sparkle-updates/appcast.xml" \
             --title "Orcta Clean ${RELEASE_TAG}" \
             --generate-notes
