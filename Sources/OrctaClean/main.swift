@@ -45,6 +45,10 @@ struct MainView: View {
     let checkForUpdates: () -> Void
     @State private var selection: Section = .overview
 
+    private var appVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Development"
+    }
+
     var body: some View {
         NavigationSplitView {
             List(Section.allCases, selection: $selection) { section in
@@ -76,9 +80,9 @@ struct MainView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button(action: checkForUpdates) {
-                    Label("Check for Updates", systemImage: "arrow.triangle.2.circlepath")
+                    Label("Update · \(appVersion)", systemImage: "arrow.down.circle")
                 }
-                .help("Check GitHub Releases for a newer version of Orcta Clean.")
+                .help("Check GitHub Releases for an update from version \(appVersion).")
             }
         }
         .alert("Move selected items to Trash?", isPresented: $model.showCleanupConfirmation) {
