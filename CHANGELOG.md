@@ -8,7 +8,7 @@ The project follows [Semantic Versioning](https://semver.org/). Release tags use
 
 ### Added
 
-- Release packaging and GitHub Actions workflow.
+- macOS app icon based on the official Orcta logo.
 
 ## [0.1.0] - 2026-12-28
 
@@ -18,3 +18,4 @@ The project follows [Semantic Versioning](https://semver.org/). Release tags use
 - Review-first application cache, developer data, and Downloads inspection.
 - Confirmation-based move-to-Trash cleanup.
 - Local scan and cleanup history.
+- Release packaging and GitHub Actions workflow.

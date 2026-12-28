@@ -13,7 +13,9 @@ fi
 swift build -c release
 APP="$ROOT/build/Orcta Clean.app"
 mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/Resources"
 cp .build/release/OrctaClean "$APP/Contents/MacOS/OrctaClean"
+cp Assets/Brand/OrctaClean.icns "$APP/Contents/Resources/OrctaClean.icns"
 cp Info.plist "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $VERSION" "$APP/Contents/Info.plist"

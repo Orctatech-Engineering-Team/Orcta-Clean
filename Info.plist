@@ -6,6 +6,8 @@
     <string>Orcta Clean</string>
     <key>CFBundleExecutable</key>
     <string>OrctaClean</string>
+    <key>CFBundleIconFile</key>
+    <string>OrctaClean.icns</string>
     <key>CFBundleIdentifier</key>
     <string>com.orcta.OrctaClean</string>
     <key>CFBundleName</key>
