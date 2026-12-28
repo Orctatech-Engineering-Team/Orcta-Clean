@@ -1,34 +1,54 @@
 # OrctaClean
 
-Native SwiftUI macOS storage inspector and cautious cache cleanup prototype.
+**A transparent, review-first storage inspector for macOS.**
+
+OrctaClean helps users understand what is taking up disk space and review cleanup candidates before acting. It is a native SwiftUI application, and cleanup actions move selected items to the macOS Trash rather than permanently deleting them.
+
+> **Project status:** early prototype. The app is not notarized, and the current developer cleanup flow does not yet detect running build tools. Review candidates carefully and keep backups of important data.
+
+## Features
+
+- Storage capacity, used space, and available space overview.
+- Read-only scan of a folder selected by the user.
+- Largest immediate child folders and files over 100 MB.
+- Per-folder size and modification date for user application caches.
+- Detection of Android emulator folders, Gradle caches/distributions, and Xcode DerivedData.
+- Downloads analyzer for installers, archives, app bundles, and files over 100 MB.
+- Explicit selection and confirmation before moving items to Trash.
+- Local scan and cleanup history.
+
+OrctaClean does not request Full Disk Access, inspect application-support databases, remove SDK versions, manage Docker, or automatically select items for cleanup.
+
+## Requirements
+
+- macOS 15 or later
+- Xcode with Swift 6
 
 ## Build and run
 
-Requires Xcode and Swift 6:
-
 ```sh
-cd ~/Desktop/OrctaClean
 swift run
 ```
 
-To package a local `.app` bundle:
+To package an ad-hoc-signed local `.app` bundle:
 
 ```sh
 ./scripts/package-app.sh
 open build/OrctaClean.app
 ```
 
-The resulting app is ad-hoc signed for local testing. It is not notarized or ready for public distribution.
+This local package is not notarized or ready for public distribution. See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
 
-## Current prototype scope
+## Safety
 
-- Shows volume capacity, used space, and available space.
-- Scans a folder selected by the user; the scan is read-only.
-- Reports the largest immediate child folders and files at least 100 MB.
-- Measures per-app folders under the current user's `~/Library/Caches`, including size and folder modification date.
-- Detects Android AVD folders, Gradle caches/distributions, and Xcode DerivedData.
-- Analyzes top-level Downloads installers, archives, app bundles, and files at least 100 MB.
-- Lets the user explicitly select candidates and move them to Trash after a confirmation.
-- Persists local scan and cleanup history in the app's UserDefaults.
+- Scans are read-only.
+- Cleanup candidates are not selected automatically.
+- Cleanup requires explicit confirmation and moves items to Trash.
+- Unknown data should be treated as important until its purpose is understood.
+- Do not use OrctaClean as a substitute for backups.
 
-This prototype does not scan protected system locations, inspect app-support databases, remove SDK versions, manage Docker, or request Full Disk Access. It does not yet detect running developer tools before cleanup.
+Report security issues privately; see [SECURITY.md](SECURITY.md).
+
+## License
+
+OrctaClean is released under the [MIT License](LICENSE).
